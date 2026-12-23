@@ -19,7 +19,8 @@ class Frame(TFrame):
             height=height,
             bg=bg,
             highlightthickness=border_width,
-            highlightbackground=border_color
+            highlightbackground=border_color,
+            takefocus=0,
         )
 
     @property
@@ -55,6 +56,7 @@ class Label(TLabel):
             height=height,
             font=font,
             border=0,
+            takefocus=0,
         )
         if image:
             self.set_image(image)

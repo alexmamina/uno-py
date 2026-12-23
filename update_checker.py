@@ -5,14 +5,8 @@ import subprocess
 command = "curl -s 'https://api.github.com/repos/alexmamina/uno-py/commits'"
 response_blob = subprocess.check_output(command, shell=True)
 response = json.loads(response_blob)
-dates = [
-    datetime.strptime(
-        x['commit']['author']['date'], "%Y-%m-%dT%H:%M:%SZ"
-    ).replace(tzinfo=timezone.utc)
-    for x in response
-]
-# Python 3.11:
-# dates = [datetime.fromisoformat(x['commit']['author']['date']) for x in response]
+
+dates = [datetime.fromisoformat(x['commit']['author']['date']) for x in response]
 sorted(dates)
 latest_commit = dates[0]
 

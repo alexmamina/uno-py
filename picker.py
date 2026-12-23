@@ -1,16 +1,15 @@
-from tkinter import Toplevel, Button, Tk
+from tkinter import Toplevel, Tk
 from tkmacosx import Button as ColorfulButton
 from frames_and_labels import Frame, Label
 
 
 class Picker(Toplevel):
     def __init__(self, parent: Tk, title: str, question: str, options: list[str]):
-        Toplevel.__init__(self, master=parent)
+        Toplevel.__init__(self, master=parent, bg="ivory")
         self.title(title)
         x = parent.winfo_rootx()
         y = parent.winfo_rooty()
         self.geometry("+%d+%d" % (x - 150, y + 150))
-        # self.geometry("385x50+%d+%d" % (x - 150, y + 150))
         self.question = question
         self.transient(parent)
         self.protocol("WM_DELETE_WINDOW", self.cancel)
@@ -31,17 +30,14 @@ class Picker(Toplevel):
         frm_buttons.grid(row=2)
         column = 0
         for option in self.options:
-            if "color" in title:
-                btn = ColorfulButton(
-                    frm_buttons,
-                    text=option,
-                    command=lambda x=option: self.set_option(x),
-                    bg=option,
-                    borderless=1,
-                )
-
-            else:
-                btn = Button(frm_buttons, text=option, command=lambda x=option: self.set_option(x))
+            btn = ColorfulButton(
+                frm_buttons,
+                text=option,
+                command=lambda x=option: self.set_option(x),
+                # Set button's colour for easier selection, but not when we're selecting people
+                bg=option if "color" in title else "white",
+                borderless=1,
+            )
             btn.grid(column=column, row=0)
             column += 1
 

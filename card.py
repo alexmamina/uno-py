@@ -68,7 +68,7 @@ class Card:
             filename = name + extension
             self.name = name
         card_pic = Image.open(f"{CARD_IMAGE_PATH}{folder}/" + filename)
-        self.card_pic = card_pic.resize((117, 183), Image.LANCZOS)
+        self.card_pic = card_pic.resize((117, 183), Image.Resampling.LANCZOS)
         self.card_type = CardType.get_type(name)
         self.color = self.name[:3]
         self.symbol = self.name[3:]

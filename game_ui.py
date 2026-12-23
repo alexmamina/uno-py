@@ -62,10 +62,10 @@ class GameUI(Frame):
     def init_ui_elements(self, msg: Message, localhost: bool = False):
         icon = ImageTk.PhotoImage(Image.open(icon_img_location))
         self.revdir = ImageTk.PhotoImage(
-            Image.open(direction_rev_img_location).resize((95, 95), Image.LANCZOS)
+            Image.open(direction_rev_img_location).resize((95, 95), Image.Resampling.LANCZOS)
         )
         self.fordir = ImageTk.PhotoImage(
-            Image.open(direction_for_img_location).resize((95, 95), Image.LANCZOS)
+            Image.open(direction_for_img_location).resize((95, 95), Image.Resampling.LANCZOS)
         )
 
         self.master.tk.call('wm', 'iconphoto', self.master, icon)

@@ -36,9 +36,8 @@ class HandCardButton(CardButton):
             width=DEFAULT_WIDTH,
             height=DEFAULT_HEIGHT,
             border=0,
-            # pady=0,
-            # padx=0,
             bg=bg,
+            highlightbackground="white",
         )
         self.card = card
         self.set_command(method, index)
@@ -61,6 +60,7 @@ class PileButton(CardButton):
             height=DEFAULT_HEIGHT,
             border=0,
             state="disabled",
+            highlightbackground="white",
         )
         # Need an extra command as otherwise there's no image
         self.__setattr__("image", image)
@@ -84,6 +84,7 @@ class TakeCardButton(CardButton):
             width=DEFAULT_WIDTH,
             height=DEFAULT_HEIGHT,
             border=0,
+            highlightbackground="white",
         )
         self.set_command(method)
         # Need an extra command as otherwise there's no image
@@ -102,7 +103,7 @@ class ColorfulButton(ColorButton):
         bg: str = "white",
         width: int = 0,
         height: int = 0,
-        command: Callable = ...,
+        command: Optional[Callable] = None,
     ):
         if not text:
             super().__init__()

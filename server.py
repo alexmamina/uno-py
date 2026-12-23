@@ -23,7 +23,8 @@ class Server:
     game_data: GameData
 
     def __init__(self, args: list[str]):
-        setup_logger(log, "server")
+        # On local, save logs to folder
+        setup_logger(log, "server", args[1] == "localhost")
         session, modes = self.parse_server_arguments(args)
         self.session = session
         self.session.connect(log)

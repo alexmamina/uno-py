@@ -3,7 +3,7 @@ Multiplayer Uno game in Python with sockets.
 Disclaimer: game created for training purposes to understand more deeply various programming
 concepts (i.e. Tkinter, sockets, abstract classes, multithreading, testing)
 
-Requirements: Python 3, tkmacosx, Tkinter, Pillow
+Requirements: Python 3.12 (!), tkmacosx, Tkinter (& Tcl < 9.0.0), Pillow
 
 ## Regular play
 2-4 players allowed. One of the players needs to start both the server and their own client.

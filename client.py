@@ -121,7 +121,7 @@ if __name__ == "__main__":
     # Get the player's name and connection information
     host, port, name = get_player_info(conditions)
 
-    setup_logger(log, name.lower())
+    setup_logger(log, name.lower(), conditions.localhost)
     log.info(f"Host: {host}, port: {port}, name: {name}")
 
     # Create the main window
