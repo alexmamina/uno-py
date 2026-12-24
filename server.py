@@ -314,7 +314,7 @@ class Server:
             elif message.stage == Stage.INIT:
                 self.session.total_games_played += 1
                 log.info(f"New game! Total completed: {self.session.total_games_played}")
-                self.game_data = GameData(self.session, self.game_data.modes)
+                self.game_data = GameData(self.session, message.modes)
                 self.send_initial_pile()
 
             elif message.stage == Stage.DESIGNUPD:

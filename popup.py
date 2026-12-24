@@ -1,14 +1,16 @@
-from tkinter import Toplevel, TOP, BOTTOM
+from tkinter import Toplevel, Tk, TOP, BOTTOM
 from tkmacosx import Button as ColorfulButton
 from frames_and_labels import Label
 
 
 class InfoPop(Toplevel):
-    def __init__(self, parent, title: str, text: str):
-        Toplevel.__init__(self, parent)
+    def __init__(self, parent: Tk, title: str, text: str):
+        x = parent.winfo_width()
+        y = parent.winfo_height()
+        Toplevel.__init__(self, master=parent, height=150, width=200)
         self.title(title)
         self.config(bg="Ivory")
-        self.geometry("200x150+%d+%d" % (500, 250))
+        self.geometry(f"+{round(x * 0.4)}+{round(y * 0.4)}")
         self.text = text
         self.transient(parent)
         self.protocol("WM_DELETE_WINDOW", self.destroy)

@@ -5,11 +5,15 @@ from frames_and_labels import Frame, Label
 
 class Picker(Toplevel):
     def __init__(self, parent: Tk, title: str, question: str, options: list[str]):
-        Toplevel.__init__(self, master=parent, bg="ivory")
+        x = parent.winfo_width()
+        y = parent.winfo_height()
+        Toplevel.__init__(
+            self,
+            master=parent,
+            bg="ivory",
+            height=round(y * 0.2),
+            width=round(x * 0.3))
         self.title(title)
-        x = parent.winfo_rootx()
-        y = parent.winfo_rooty()
-        self.geometry("+%d+%d" % (x - 150, y + 150))
         self.question = question
         self.transient(parent)
         self.protocol("WM_DELETE_WINDOW", self.cancel)
@@ -17,6 +21,7 @@ class Picker(Toplevel):
         self.result = "_"
         self.attributes("-topmost", "true")
         self.create_widgets(title)
+        self.geometry(f"+{round(x * 0.4)}+{round(y * 0.4)}")
         self.grab_set()
         # wait.window ensures that calling function waits for the window to
         # close before the result is returned.

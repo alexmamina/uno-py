@@ -290,7 +290,6 @@ class GameUI(Frame):
             txt_modes = "\nRegular"
         else:
             txt_modes = "\n".join(self.game_logic.game_state.modes.enabled_strings())
-        # InfoPop(self, "Modes", txt_modes)
         self.show_information("Modes", txt_modes, default=True)
 
     # Create a menu bar, configure to add to master (which is the root window)
@@ -466,7 +465,7 @@ class GameUI(Frame):
         if default:
             messagebox.showinfo(title, information)
         else:
-            InfoPop(self, title, information)
+            InfoPop(self.master, title, information)
 
     def enable_taking_for_final_plus(self, counter: int):
         self.turn_need_taking.config(text="Take cards!", bg="orange")
@@ -757,14 +756,13 @@ class GameUI(Frame):
         self.uno_but["bg"] = "light sky blue"
         self.handle_challenge_button(destroy=True)
         self.handle_wild_button(destroy=True)
+        self.turn_need_taking.config(text="", bg=BACKGROUND_COLOR)
         go_or_debug = sent_message.stage == Stage.GO or sent_message.stage == Stage.DEBUG
         if go_or_debug:
             self.update_next_lbl(sent_message)
 
         elif sent_message.stage == Stage.ZEROCARDS:
             self.turn_need_taking.config(text="Getting results!", bg=BACKGROUND_COLOR, fg="blue")
-        else:
-            self.turn_need_taking.config(text="", bg=BACKGROUND_COLOR)
 
         for i in self.hand_btns:
             self.hand_btns[i].set_enabled(False)
