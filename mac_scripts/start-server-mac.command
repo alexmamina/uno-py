@@ -1,5 +1,5 @@
-cd Uno
-# cd Downloads/uno-py-master
+cd
+cd Downloads/uno-py-master
 
 python3 tools/update_checker.py
 
@@ -34,5 +34,4 @@ fi
 echo CONNECT TO:
 echo $ip $port
 
-source 312/bin/activate
 python3 -m server $ip $port $numplayers $modes
