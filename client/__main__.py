@@ -2,19 +2,19 @@ from tkinter import Tk
 from socket import socket, AF_INET, SOCK_STREAM
 import json
 from json import JSONDecodeError
-from message_processor import Message
+from tools.message_processor import Message
 from threading import Thread
 import queue
 import logging
 import sys
-from logmanager import setup_logger
+from tools.logmanager import setup_logger
 
 # from player import Player
-from game_ui import GameUI
+from client.game_ui import GameUI
 from random import randint
 from tkinter.simpledialog import askstring
 import argparse
-import utils
+import tools.utils as utils
 
 parser = argparse.ArgumentParser(
     usage="No flags - play multiplayer. Add flags to play alone (temporarily deprecated)"

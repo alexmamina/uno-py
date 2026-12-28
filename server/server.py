@@ -1,16 +1,16 @@
 import sys
 import logging
-from logmanager import setup_logger
+from tools.logmanager import setup_logger
 from copy import deepcopy
-from card import Card, CardType
-from message_processor import Message
-from message_utils import recover
-from game_classes import ChallengeReason, Stage, Modes
+from tools.card import Card, CardType
+from tools.message_processor import Message
+from tools.message_utils import recover
+from tools.game_classes import ChallengeReason, Stage, Modes
 import json
 from json import JSONDecodeError
-import utils
-import server_utils
-from server_game_data import Session, GameData
+import tools.utils as utils
+import server.server_utils as server_utils
+from server.server_game_data import Session, GameData
 
 DEFAULT_BUFFER_SIZE = 700
 BUFFER_CAP = 685
@@ -331,10 +331,3 @@ class Server:
 
     def exit(self):
         return self.session.exit()
-
-
-if __name__ == "__main__":
-    server = Server(sys.argv)
-    server.send_initial_pile()
-    server.process_messages_forever()
-    server.exit()

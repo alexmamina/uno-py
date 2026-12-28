@@ -1,12 +1,12 @@
-from deck import Deck
-from card import Card, CardType, BLACK_PLUSFOUR_CARD_NAME, BLACK_CARD_NAME
-from message_processor import Message
+from tools.deck import Deck
+from tools.card import Card, CardType, BLACK_PLUSFOUR_CARD_NAME, BLACK_CARD_NAME
+from tools.message_processor import Message
 from typing import Optional
-from game_classes import Modes, Stage
-import utils
+from tools.game_classes import Modes, Stage
+import tools.utils as utils
 from random import shuffle
-import server_utils
-from server_session_data import Session
+import server.server_utils as server_utils
+from server.server_session_data import Session
 
 
 DEFAULT_PILE_SIZE = 20

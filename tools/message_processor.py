@@ -1,6 +1,6 @@
-from game_classes import ChallengeReason, Stage, Modes
+from tools.game_classes import ChallengeReason, Stage, Modes
 from typing import Any, Optional
-from card import Card
+from tools.card import Card
 from dataclasses import dataclass, field
 
 

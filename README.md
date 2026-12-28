@@ -30,7 +30,7 @@ Downloads):
   - Copy and paste commands into the newly opened window:
   ```bash
   cd && cd Downloads/uno-py-master
-  python3 client.py
+  python3 -m client
   ```
   - If running on Windows, replace `python3` with `py`
 - If server:
@@ -42,7 +42,7 @@ Downloads):
   - Make sure the command above prints out an IPv4 address (something like `192.168.X.Y`)
   - Run the command to start the server, replacing variables with applicable values:
   ```bash
-  python3 server.py <ip> <port> <number of players> <modes>
+  python3 -m server <ip> <port> <number of players> <modes>
   ```
     - Replace `<ip>` with the ip address obtained on the last step; `<port>` with the port to
     connect to (e.g. 44444), `<number of players>` with the number (2-4) and `<modes>` with the game
@@ -90,5 +90,5 @@ Windows:
 
 ## Updates:
 
-If there is an update to the code, delete the folder `uno-py-master` from Downloads and download
-the new zip folder (and unzip). Then follow the steps for when regular play.
+Code updates should be retrieved automatically by the update_checker that runs in the beginning. If
+you believe you should have an update that doesn't appear, delete and redownload the main folder.

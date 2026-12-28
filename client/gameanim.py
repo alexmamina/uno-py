@@ -4,17 +4,17 @@ import queue
 from logging import Logger
 from typing import TYPE_CHECKING, Optional
 
-from game_classes import ChallengeReason, Stage, Modes, GameState
-from turn_state import TurnState
-from card import Card, CardType
+from tools.game_classes import ChallengeReason, Stage, Modes, GameState
+from client.turn_state import TurnState
+from tools.card import Card, CardType
 from socket import socket
-from message_processor import Message
+from tools.message_processor import Message
 
-from deck import Deck
+from tools.deck import Deck
 from json import JSONDecodeError
-from message_utils import recover
+from tools.message_utils import recover
 if TYPE_CHECKING:
-    from game_ui import GameUI
+    from client.game_ui import GameUI
 
 
 class GameLogic():

@@ -1,9 +1,9 @@
 from tkinter import Button
 from PIL import ImageTk, Image
 from typing import Callable, Optional
-from card import Card
+from tools.card import Card
 from tkmacosx import Button as ColorButton
-from frames_and_labels import Frame
+from ui.frames_and_labels import Frame
 
 DEFAULT_WIDTH = 117
 DEFAULT_HEIGHT = 183

@@ -1,9 +1,9 @@
-from game_classes import ChallengeReason, GameState
+from tools.game_classes import ChallengeReason, GameState
 import re
-from card import Card, CardType
+from tools.card import Card, CardType
 from typing import Optional
-from game_classes import Stage
-from message_processor import Message
+from tools.game_classes import Stage
+from tools.message_processor import Message
 
 
 class TurnState():

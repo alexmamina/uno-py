@@ -1,6 +1,6 @@
 from tkinter import Toplevel, Tk, TOP, BOTTOM
 from tkmacosx import Button as ColorfulButton
-from frames_and_labels import Label
+from ui.frames_and_labels import Label
 
 
 class InfoPop(Toplevel):

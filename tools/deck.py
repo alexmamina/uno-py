@@ -1,5 +1,5 @@
 from PIL import Image
-from card import Card, CardType
+from tools.card import Card, CardType
 from dataclasses import dataclass, field
 from random import shuffle
 from os import listdir
@@ -11,9 +11,9 @@ CARD_IMAGE_PATH = "Images/Cards/"
 class Deck:
     deck: list[Card] = field(default_factory=lambda: [])
     backofcard = Image.open(f"{CARD_IMAGE_PATH}backofcard.jpeg")
-    backofcard = backofcard.resize((117, 183), Image.LANCZOS)
+    backofcard = backofcard.resize((117, 183), Image.Resampling.LANCZOS)
 
-    smallback = backofcard.resize((80, 125), Image.LANCZOS)
+    smallback = backofcard.resize((80, 125), Image.Resampling.LANCZOS)
 
     # List of all Card objects
     def __init__(self):

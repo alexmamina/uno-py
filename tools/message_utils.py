@@ -1,5 +1,5 @@
 import json
-from message_processor import Message
+from tools.message_processor import Message
 
 
 def recover(msg: str) -> Message:

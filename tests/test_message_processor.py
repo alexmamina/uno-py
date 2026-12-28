@@ -1,7 +1,7 @@
 import unittest
-from game_classes import Stage
-from message_processor import Message
-from card import Card
+from tools.game_classes import Stage
+from tools.message_processor import Message
+from tools.card import Card
 from typing import Any
 import json
 
@@ -38,3 +38,7 @@ class Tests(unittest.TestCase):
             expected_message,
             f"{final_message} is different from {expected_message}"
         )
+
+
+if __name__ == "__main__":
+    unittest.main()
