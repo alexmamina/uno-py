@@ -1,25 +1,25 @@
 import copy
 import math
-from message_processor import Message
-import utils
+from tools.message_processor import Message
+import tools.utils as utils
 import queue
 import webbrowser
 
-from buttons import HandCardButton, PileButton, TakeCardButton, ColorfulButton
+from ui.buttons import HandCardButton, PileButton, TakeCardButton, ColorfulButton
 from tkinter import Menu, messagebox, Tk, TclError
-from frames_and_labels import Frame, Label
+from ui.frames_and_labels import Frame, Label
 from tkinter import simpledialog
 from PIL import ImageTk, Image
-from popup import InfoPop
-from picker import Picker
+from ui.popup import InfoPop
+from ui.picker import Picker
 from logging import Logger
 from typing import Optional
 
-from game_classes import ChallengeReason, Stage, Modes
-from card import Card, CardType
+from tools.game_classes import ChallengeReason, Stage, Modes
+from tools.card import Card, CardType
 from socket import socket
 
-from gameanim import GameLogic
+from client.gameanim import GameLogic
 
 
 direction_for_img_location = "Images/directionfor.jpg.png"

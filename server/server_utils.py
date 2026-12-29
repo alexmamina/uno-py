@@ -1,5 +1,5 @@
-from game_classes import Modes
-from card import Card, CardType
+from tools.game_classes import Modes
+from tools.card import Card, CardType
 from logging import Logger
 from random import shuffle
 

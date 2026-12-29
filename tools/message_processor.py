@@ -1,7 +1,9 @@
-from game_classes import ChallengeReason, Stage, Modes
+from tools.game_classes import ChallengeReason, Stage, Modes
 from typing import Any, Optional
-from card import Card
+from logging import Logger
+from tools.card import Card
 from dataclasses import dataclass, field
+from tools.message_utils import parse_json, EmptyMessageError, MessageProcessingError
 
 
 @dataclass
@@ -54,6 +56,19 @@ class Message:
         return str(sorted_values)
 
     @classmethod
+    def parse_message(cls, data: bytes, log: Logger) -> "Message":
+        dec_json = data.decode("utf-8")
+        if len(dec_json) == 0:
+            raise EmptyMessageError
+        if len(dec_json) < 700:
+            log.warning(f"The message is short: {dec_json}, length: {len(dec_json)}")
+        try:
+            parsed_msg = parse_json(dec_json)
+        except MessageProcessingError as e:
+            raise MessageProcessingError(f"Unrecoverable error: {e}")
+        return Message.from_dict(parsed_msg)
+
+    @classmethod
     def from_dict(cls, message: dict[str, Any]) -> "Message":
         if isinstance(message.get("modes", ""), str):
             modes = Modes.from_string(message.get("modes", ""))
@@ -62,7 +77,7 @@ class Message:
         return Message(
             stage=Stage(int(message["stage"])),
             current_player=message.get("current_player", ""),
-            padding=message["padding"],
+            padding="",
             modes=modes,
             played=Card(message.get("played", "")) if message.get("played") else None,
             players=message.get("players", []),

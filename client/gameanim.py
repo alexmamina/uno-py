@@ -4,17 +4,16 @@ import queue
 from logging import Logger
 from typing import TYPE_CHECKING, Optional
 
-from game_classes import ChallengeReason, Stage, Modes, GameState
-from turn_state import TurnState
-from card import Card, CardType
+from tools.game_classes import ChallengeReason, Stage, Modes, GameState
+from client.turn_state import TurnState
+from tools.card import Card, CardType
 from socket import socket
-from message_processor import Message
+from tools.message_processor import Message
 
-from deck import Deck
-from json import JSONDecodeError
-from message_utils import recover
+from tools.deck import Deck
+from tools.message_utils import MessageProcessingError, EmptyMessageError
 if TYPE_CHECKING:
-    from game_ui import GameUI
+    from client.game_ui import GameUI
 
 
 class GameLogic():
@@ -163,7 +162,7 @@ class GameLogic():
 
     # both settings
     def incoming(self):
-        while self.q.qsize():
+        while self.q.qsize() and not self.turn_state.quit_game:
             try:
                 msg: Message = self.q.get(0)
                 self.log.debug(f"Processing message: {msg}")
@@ -340,34 +339,15 @@ class GameLogic():
             self.log.info("Waiting for a new message")
             try:
                 json_msg, _ = self.sock.recvfrom(700)
-                data = json_msg.decode("utf-8")
-                if len(data) < 700 and len(data) > 0:
-                    self.log.warning(
-                        f"The message is short: {json_msg}, length: {len(data)}"
-                    )
-                message = Message.from_dict(json.loads(data))
-                message.padding = ""
-            except JSONDecodeError as er:
-                if "Expecting value" in str(er):
-                    self.turn_state.set_quit_game()
-                    self.log.info("Someone else's socket has been closed")
-                    break
-                elif "Unterminated string" in str(er):
-                    self.log.error(
-                        f"Message too long: {data}, length: {len(data)}. "
-                        "If not, check your internet connection"
-                    )
-                    self.log.warning("Trying to recover")
-                    message = recover(data)
-                elif "Extra data" in str(er):
-                    self.log.error(f"Got a message and some extra bits? {data}")
-                    self.log.warning("Trying to recover")
-                    message = recover(data)
-                else:
-                    self.log.error(er)
-                    self.turn_state.set_quit_game()
-                    raise
-                # break
+                message = Message.parse_message(json_msg, self.log)
+            except EmptyMessageError:
+                self.log.error("Received a message with no data")
+                self.turn_state.set_quit_game()
+                break
+            except MessageProcessingError as e:
+                self.log.error(f"Could not process message {json_msg}: {e}")
+                self.turn_state.set_quit_game()
+                break
             except OSError as o:
                 if o.errno == 9:
                     self.log.info("Tried to receive a message, but the socket has closed")
@@ -375,8 +355,11 @@ class GameLogic():
                 else:
                     self.log.error(o)
                     self.turn_state.set_quit_game()
+                    break
             self.q.put(message)
         self.log.info("Stopped listening for messages")
+        if self.turn_state.quit_game:
+            self.send_bye_and_exit()
 
     def send_design_update(self, num: int, played_card: Optional[Card] = None):
         # 1 = taken, 0 = placed

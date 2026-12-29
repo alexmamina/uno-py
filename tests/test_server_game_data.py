@@ -2,10 +2,10 @@ import copy
 import unittest
 from unittest import mock
 from unittest.mock import patch
-from server_game_data import GameData
-from game_classes import Modes, Stage
-from card import Card, CardType
-from server_session_data import Session, PlayerInfo
+from server.server_game_data import GameData
+from tools.game_classes import Modes, Stage
+from tools.card import Card, CardType
+from server.server_session_data import Session, PlayerInfo
 
 
 class Tests(unittest.TestCase):
@@ -22,7 +22,7 @@ class Tests(unittest.TestCase):
 
     def test_init_first_regular(self):
         custom_deck = [Card("blu1")] * 21 + [Card("red3")]
-        with patch('server_game_data.Deck') as mock_deck:
+        with patch('server.server_game_data.Deck') as mock_deck:
             mock_deck.return_value.deck = custom_deck
             actual = GameData(self.session, self.modes, first_game=True)
             self.assertEqual(actual.players, self.players)
@@ -38,7 +38,7 @@ class Tests(unittest.TestCase):
 
     def test_init_first_reverse(self):
         custom_deck = [Card("blu1")] * 21 + [Card("blureverse")]
-        with patch('server_game_data.Deck') as mock_deck:
+        with patch('server.server_game_data.Deck') as mock_deck:
             mock_deck.return_value.deck = custom_deck
             actual = GameData(self.session, self.modes, first_game=True)
             self.players.reverse()
@@ -56,7 +56,7 @@ class Tests(unittest.TestCase):
     def test_init_first_stop(self):
 
         custom_deck = [Card("blu1")] * 21 + [Card("blustop")]
-        with patch('server_game_data.Deck') as mock_deck:
+        with patch('server.server_game_data.Deck') as mock_deck:
             mock_deck.return_value.deck = custom_deck
             actual = GameData(self.session, self.modes, first_game=True)
             self.assertEqual(actual.players, self.players)
@@ -74,7 +74,7 @@ class Tests(unittest.TestCase):
 
     def test_init_consequent_game(self):
         custom_deck = [Card("blu1")] * 21 + [Card("red3")]
-        with patch('server_game_data.Deck') as mock_deck:
+        with patch('server.server_game_data.Deck') as mock_deck:
             mock_deck.return_value.deck = custom_deck
             self.session.last_winner = self.players[2]
             self.session.player_points[self.players[2]] = 150
@@ -98,7 +98,7 @@ class Tests(unittest.TestCase):
         custom_deck_names = [f"blu{i}" for i in range(1, 8)] + [f"red{i}" for i in range(1, 8)] + \
             [f"gre{i}" for i in range(1, 8)] + ["yelstop"] + ["yel1" for _ in range(20)]
         custom_deck = [Card(n) for n in custom_deck_names]
-        with patch('server_game_data.Deck') as mock_deck:
+        with patch('server.server_game_data.Deck') as mock_deck:
             mock_deck.return_value.deck = custom_deck
             data = GameData(self.session, self.modes, first_game=True)
             # Check the message for the 3rd player; we'd have already sent msgs for the first two
@@ -118,7 +118,7 @@ class Tests(unittest.TestCase):
         custom_deck_names = [f"blu{i}" for i in range(1, 8)] + [f"red{i}" for i in range(1, 8)] + \
             [f"gre{i}" for i in range(1, 8)] + ["yelstop"] + ["yel1" for _ in range(20)]
         custom_deck = [Card(n) for n in custom_deck_names]
-        with patch('server_game_data.Deck') as mock_deck:
+        with patch('server.server_game_data.Deck') as mock_deck:
             mock_deck.return_value.deck = custom_deck
             data = GameData(self.session, self.modes, first_game=True)
             for i, card in enumerate(cards_to_add):
@@ -132,7 +132,7 @@ class Tests(unittest.TestCase):
         custom_deck_names = [f"blu{i}" for i in range(1, 8)] + [f"red{i}" for i in range(1, 8)] + \
             [f"gre{i}" for i in range(1, 8)] + ["yelstop"] + ["yel1" for _ in range(20)]
         custom_deck = [Card(n) for n in custom_deck_names]
-        with patch('server_game_data.Deck') as mock_deck:
+        with patch('server.server_game_data.Deck') as mock_deck:
             mock_deck.return_value.deck = custom_deck
             data = GameData(self.session, self.modes, first_game=True)
             # Override pile with whatever cards we had to fill in some data. 42 cards
@@ -145,13 +145,6 @@ class Tests(unittest.TestCase):
             self.assertEqual(data.all_played, [])
             self.assertIn("blackplusfour", data.pile)  # Pile includes played cards now
 
-# server test
-# process and show points if can mock a response. ensure game data correct and session
-#   winner/points correct
-# swap after seven expect hands to have swapped
-# swap after zero expect hands to have swapped
-# process regular message updates num left + pile
-# process regular message reverse
-#  process regular message skip player
-# process received challenge updates game data
-# process completed challenge updates game data
+
+if __name__ == "__main__":
+    unittest.main()

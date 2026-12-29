@@ -1,7 +1,7 @@
 from tkinter import Tk
-from card import Card, CardType
+from tools.card import Card, CardType
 from typing import Optional
-from message_processor import Message
+from tools.message_processor import Message
 from copy import deepcopy
 from logging import Logger
 

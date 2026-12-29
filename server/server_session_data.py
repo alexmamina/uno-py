@@ -1,5 +1,5 @@
 from socket import socket, AF_INET, SOCK_STREAM
-from message_processor import Message
+from tools.message_processor import Message
 from typing import Any
 from logging import Logger
 from dataclasses import dataclass, field

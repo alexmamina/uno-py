@@ -1,6 +1,6 @@
 from game import Game
 import queue
-from deck import Deck
+from tools.deck import Deck
 from PIL import ImageTk
 from tkinter import Tk
 from tkmacosx import Button as but
@@ -9,7 +9,7 @@ import json
 import re
 from random import randint
 
-from game_classes import Stage
+from tools.game_classes import Stage
 
 
 class Player(Game):

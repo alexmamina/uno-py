@@ -1,6 +1,6 @@
 from enum import IntEnum
 from dataclasses import dataclass
-from deck import Deck
+from tools.deck import Deck
 
 # Go - regular play, regular relay
 # Debug - change turn, regular play, print data

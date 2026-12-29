@@ -1,6 +1,6 @@
 from tkinter import Toplevel, Tk
 from tkmacosx import Button as ColorfulButton
-from frames_and_labels import Frame, Label
+from ui.frames_and_labels import Frame, Label
 
 
 class Picker(Toplevel):

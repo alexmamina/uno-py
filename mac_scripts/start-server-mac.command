@@ -1,7 +1,7 @@
 cd
 cd Downloads/uno-py-master
 
-python3 update_checker.py
+python3 tools/update_checker.py
 
 ip=$(ifconfig en0 inet | grep inet | awk {'print $2'})
 echo "INPUT PORT NUMBER (or press ENTER if you'd like to use the default 44444)"
@@ -34,4 +34,4 @@ fi
 echo CONNECT TO:
 echo $ip $port
 
-python3 server.py $ip $port $numplayers $modes
+python3 -m server $ip $port $numplayers $modes

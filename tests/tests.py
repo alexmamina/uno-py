@@ -1,13 +1,13 @@
 import unittest
 from tkinter import Tk
-from game_classes import Modes, Stage
-from deck import Deck
+from tools.game_classes import Modes, Stage
+from tools.deck import Deck
 from socket import socket
-from game_ui import GameUI
+from client.game_ui import GameUI
 from logging import Logger
-from card import Card, CardType
-from message_processor import Message
-from utils import get_next_player, get_prev_player
+from tools.card import Card, CardType
+from tools.message_processor import Message
+from tools.utils import get_next_player, get_prev_player
 
 
 def get_modes(mode_string: str) -> Modes:
