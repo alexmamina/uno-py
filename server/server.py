@@ -4,10 +4,9 @@ from tools.logmanager import setup_logger
 from copy import deepcopy
 from tools.card import Card, CardType
 from tools.message_processor import Message
-from tools.message_utils import recover
+from tools.message_utils import EmptyMessageError, MessageProcessingError
 from tools.game_classes import ChallengeReason, Stage, Modes
 import json
-from json import JSONDecodeError
 import tools.utils as utils
 import server.server_utils as server_utils
 from server.server_game_data import Session, GameData
@@ -78,12 +77,16 @@ class Server:
     def receive_message(self, from_player: str, buffer_size: int = DEFAULT_BUFFER_SIZE) -> Message:
         json_msg, _ = self.session.players[from_player].socket.recvfrom(buffer_size)
         try:
-            dec_json = json_msg.decode("utf-8")
-            message = Message.from_dict(json.loads(dec_json))
-            message.padding = ""
-        except JSONDecodeError as e:
-            log.error(f"Error decoding response: {e}. Message: {json_msg}. Will try to recover")
-            message = recover(dec_json)
+            message = Message.parse_message(json_msg, log)
+        except EmptyMessageError:
+            log.error("Received an empty message, exiting")
+            self.send_to_all_players(Message(stage=Stage.BYE))
+            self.exit(1)
+        except MessageProcessingError as e:
+            log.error(f"Could not process message {json_msg}: {e}")
+            self.send_to_all_players(Message(stage=Stage.BYE))
+            self.exit(1)
+
         return message
 
     def send_initial_pile(self):
@@ -326,9 +329,12 @@ class Server:
                 log.info("Goodbye received, shutting down")
                 # Don't send to the current player as they sent it to us in the first place
                 self.send_to_all_players(message, skip_current=True)
+                break
             else:
                 log.critical(f"Unsupported stage: {message.stage}")
                 break
 
-    def exit(self):
-        return self.session.exit()
+    def exit(self, code: int):
+        self.session.exit()
+        # Stop the server after closing all sockets
+        sys.exit(code)

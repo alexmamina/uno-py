@@ -1,9 +1,8 @@
 from tkinter import Tk
 from socket import socket, AF_INET, SOCK_STREAM
-import json
 import logging
-from json import JSONDecodeError
 from tools.message_processor import Message
+from tools.message_utils import EmptyMessageError, MessageProcessingError
 from threading import Thread
 import queue
 import sys
@@ -100,8 +99,7 @@ class Client:
     def start_game(self):
         init, _ = self.sock.recvfrom(1000)
         try:
-            data = init.decode("utf-8")
-            message = Message.from_dict(json.loads(data))
+            message = Message.parse_message(init, log)
             log.debug(f"Received initial message: {message}")
             utils.title_window(self.root, message.whoami, message.players)
             q = queue.Queue()
@@ -120,6 +118,6 @@ class Client:
             thread.start()
             window.check_periodically()
             window.mainloop()
-        except JSONDecodeError as e:
-            log.critical(f"Error decoding the response from the server: {e}")
+        except (EmptyMessageError, MessageProcessingError):
+            log.critical("Error decoding the response from the server")
             sys.exit(1)
