@@ -55,7 +55,8 @@ class Server:
         except ValueError:
             log.critical(f"Unable to convert the number of players ({args[3]}) to an integer!")
             sys.exit(1)
-        # Get modes
+        # Get modes, starting with the default and overriding if they are provided
+        modes = Modes(sevenzero=False, stack=False, mult=False)
         if "0" not in args[4]:
             modes = server_utils.get_modes(args[4], log)
         return Session(local_address=local_address, num_players=num_players), modes
